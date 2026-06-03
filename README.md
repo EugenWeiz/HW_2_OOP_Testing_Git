@@ -14,9 +14,10 @@
 Чтобы развернуть проект из чистого клона, выполните команды:
 
 ```bash
-git clone https://github.com/EugenWeiz/HW_2_OOP_Testing_Git/tree/main
+git clone https://github.com/EugenWeiz/HW_2_OOP_Testing_Git.git
 cd HW_2_OOP_Testing_Git
 pip install -r requirements.txt
+
 ```
 
 ## Использование
