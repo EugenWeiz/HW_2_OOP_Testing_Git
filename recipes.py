@@ -118,3 +118,23 @@ class ShoppingList:
             new_shopping_list._items.append((Ingredient(ingredient.name, ingredient.quantity, ingredient.unit), recipe_title))
 
         return new_shopping_list
+
+
+class DietaryRecipe(Recipe):
+    def __init__(self, title: str, diet_type: str, ingredients = None) -> None:
+        if ingredients is None:
+            ingredients = []
+
+        super().__init__(title, ingredients)
+        self.diet_type = diet_type
+
+    def scale(self, ratio: float) -> "DietaryRecipe":
+        scale_recipe = super().scale(ratio)
+        return DietaryRecipe(scale_recipe.title, self.diet_type, scale_recipe.ingredients)
+
+    def __str__(self) -> str:
+        recipe_text = f"{self.title} - {self.diet_type}:"
+        for ingredient in self.ingredients:
+            recipe_text += f"\n{ingredient}"
+
+        return recipe_text
