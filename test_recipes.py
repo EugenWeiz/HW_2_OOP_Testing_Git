@@ -202,22 +202,21 @@ class TestShoppingList:
         second_list = ShoppingList()
         second_list.add_recipe(second, 1)
         result_list = first_list + second_list
-        first_result = first_list.get_list()
         result = result_list.get_list()
 
         assert len(result) == 4
         assert result[0].name == "Ну что ж такое..."
         assert result[0].quantity == 7.0
         assert result[0].unit == "предметов на сессии"
-        assert result[1].name == "Так ещё и курсовой защищать..."
-        assert result[1].quantity == 1.0
-        assert result[1].unit == "шт"
-        assert result[2].name == "Отдых"
-        assert result[2].quantity == 1001.0
+        assert result[1].name == "Отдых"
+        assert result[1].quantity == 1001.0
+        assert result[1].unit == "часов"
+        assert result[2].name == "Работа"
+        assert result[2].quantity == 2026.0
         assert result[2].unit == "часов"
-        assert result[3].name == "Работа"
-        assert result[3].quantity == 2026.0
-        assert result[3].unit == "часов"
+        assert result[3].name == "Так ещё и курсовой защищать..."
+        assert result[3].quantity == 1.0
+        assert result[3].unit == "шт"
 
     def test_add_shopping_lists_save_original_lists(self):
         first = Recipe("Июнь", [
