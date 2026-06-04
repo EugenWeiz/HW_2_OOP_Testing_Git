@@ -8,6 +8,12 @@ class TestIngredient:
         assert ingredient.quantity == 7.0
         assert ingredient.unit == "предметов на сессии"
 
+    def test_create_wrong_quantity(self):
+        with pytest.raises(ValueError):
+            Ingredient("Ну что ж такое...", 0, "предметов на сессии")
+        with pytest.raises(ValueError):
+            Ingredient("Ну что ж такое...", -1, "предметов на сессии")
+
     def test_str(self):
         ingredient = Ingredient("Ну что ж такое...", 7, "предметов на сессии")
         assert str(ingredient) == "Ну что ж такое...: 7.0 предметов на сессии"
