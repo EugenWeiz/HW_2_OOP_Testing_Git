@@ -133,7 +133,7 @@ class DietaryRecipe(Recipe):
         return DietaryRecipe(scale_recipe.title, self.diet_type, scale_recipe.ingredients)
 
     def __str__(self) -> str:
-        recipe_text = f"{self.title} - {self.diet_type}:"
+        recipe_text = f"[{self.diet_type}] {self.title}:"
         for ingredient in self.ingredients:
             recipe_text += f"\n{ingredient}"
 
